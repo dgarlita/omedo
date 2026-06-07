@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>OMEDO Dashboard</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet"
+>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f9ff;
+    display:flex;
+    color:#163172;
+    overflow-x:hidden;
+}
+
+/* ======================================================
+SIDEBAR
+====================================================== */
+
+.sidebar{
+
+    width:230px;
+    height:94vh;
+
+    background:linear-gradient(
+        180deg,
+        #163172,
+        #1B3C73
+    );
+
+    position:fixed;
+    left:12px;
+    top:12px;
+
+    padding:22px 16px;
+
+    border-radius:24px;
+
+    box-shadow:0 10px 24px rgba(0,0,0,0.10);
+
+    overflow-y:auto;
+}
+
+.logo{
+
+    color:white;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    margin-bottom:30px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-icon{
+
+    width:46px;
+    height:46px;
+
+    background:rgba(255,255,255,0.15);
+
+    border-radius:14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:22px;
+}
+
+.menu{
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.menu a{
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:14px 16px;
+
+    border-radius:16px;
+
+    transition:0.35s;
+
+    font-weight:500;
+
+    font-size:14px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    cursor:pointer;
+}
+
+.menu a:hover{
+
+    background:rgba(255,255,255,0.15);
+}
+
+.menu a.active{
+
+    background:white;
+
+    color:#163172;
+
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+
+/* ======================================================
+MAIN
+====================================================== */
+
+.main{
+
+    margin-left:255px;
+
+    width:100%;
+
+    padding:18px;
+}
+
+/* ======================================================
+HERO
+====================================================== */
+
+.hero{
+
+    background:linear-gradient(
+        135deg,
+        #4FC3F7,
+        #5EDFFF,
+        #7C9DFF,
+        #163172
+    );
+
+    border-radius:24px;
+
+    padding:24px 28px;
+
+    color:white;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:20px;
+
+    box-shadow:0 10px 24px rgba(0,0,0,0.08);
+
+    overflow:hidden;
+
+    position:relative;
+}
+
+.hero::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    background:rgba(255,255,255,0.08);
+
+    border-radius:50%;
+
+    right:-50px;
+    top:-50px;
+}
+
+.hero h1{
+
+    font-size:28px;
+
+    margin-bottom:8px;
+
+    line-height:1.3;
+}
+
+.hero p{
+
+    line-height:1.7;
+
+    max-width:500px;
+
+    font-size:13px;
+}
+
+.hero-btn{
+
+    display:inline-block;
+
+    margin-top:14px;
+
+    background:white;
+
+    color:#163172;
+
+    padding:10px 16px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    font-size:13px;
+
+    cursor:pointer;
+}
+
+.hero-anim{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.hero-icon{
+
+    font-size:54px;
+}
+
+/* ======================================================
+INFO
+====================================================== */
+
+.schedule-info{
+
+    background:white;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    margin-bottom:20px;
+
+    box-shadow:0 4px 14px rgba(0,0,0,0.05);
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.schedule-info-icon{
+
+    width:54px;
+    height:54px;
+
+    background:#DFF4FF;
+
+    border-radius:16px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:24px;
+}
+
+/* ======================================================
+QUICK CARD
+====================================================== */
+
+.quick-grid{
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+
+    gap:14px;
+
+    margin-bottom:20px;
+}
+
+.quick-link{
+
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+}
+
+.quick-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:18px;
+
+    box-shadow:0 4px 14px rgba(0,0,0,0.05);
+
+    transition:0.35s;
+
+    text-align:center;
+}
+
+.quick-card *{
+
+    text-decoration:none !important;
+}
+
+.quick-card:hover{
+
+    transform:translateY(-4px);
+}
+
+.quick-icon{
+
+    width:54px;
+    height:54px;
+
+    border-radius:16px;
+
+    background:#DFF4FF;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:24px;
+
+    margin:0 auto 14px auto;
+}
+
+.quick-card h3{
+
+    margin-bottom:8px;
+
+    font-size:17px;
+}
+
+.quick-card p{
+
+    color:#777;
+
+    line-height:1.6;
+
+    font-size:12px;
+}
+
+/* ======================================================
+BIG GRID
+====================================================== */
+
+.big-grid{
+
+    display:grid;
+    grid-template-columns:2fr 1fr;
+
+    gap:18px;
+}
+
+/* ======================================================
+CARD
+====================================================== */
+
+.card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    box-shadow:0 4px 14px rgba(0,0,0,0.05);
+
+    margin-bottom:20px;
+}
+
+.card-title{
+
+    font-size:20px;
+
+    margin-bottom:18px;
+}
+
+/* ======================================================
+PREDIKSI
+====================================================== */
+
+.prediksi-box{
+
+    background:linear-gradient(
+        135deg,
+        #DFF4FF,
+        #ffffff
+    );
+
+    border-radius:20px;
+
+    padding:24px;
+}
+
+.prediksi-value{
+
+    font-size:48px;
+
+    font-weight:700;
+
+    margin-bottom:12px;
+}
+
+.prediksi-status{
+
+    display:inline-block;
+
+    background:#5EDFFF;
+
+    padding:8px 14px;
+
+    border-radius:18px;
+
+    font-weight:600;
+
+    margin-bottom:16px;
+
+    font-size:12px;
+}
+
+.info{
+
+    line-height:1.7;
+
+    color:#555;
+
+    font-size:12px;
+}
+
+/* ======================================================
+CHART
+====================================================== */
+
+.chart-container{
+
+    width:100%;
+    max-width:220px;
+
+    margin:auto;
+}
+
+/* ======================================================
+TABLE
+====================================================== */
+
+.table-container{
+
+    overflow-x:auto;
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+
+    background:#163172;
+
+    color:white;
+
+    padding:12px;
+
+    text-align:left;
+
+    font-size:12px;
+}
+
+table td{
+
+    padding:12px;
+
+    border-bottom:1px solid #eee;
+
+    font-size:12px;
+}
+
+/* ======================================================
+BADGE STATUS
+====================================================== */
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    letter-spacing:0.3px;
+
+    box-shadow:
+    0 4px 10px rgba(0,0,0,0.06);
+}
+
+/* PATUH */
+
+.success{
+
+    background:#DDF8E7;
+
+    color:#179B4D;
+
+    border:1px solid #B7EBCB;
+}
+
+/* TIDAK PATUH */
+
+.danger{
+
+    background:#FFE1E1;
+
+    color:#D92D20;
+
+    border:1px solid #FFC4C4;
+}
+
+/* WARNING */
+
+.warning{
+
+    background:#FFF4D6;
+
+    color:#B58105;
+
+    border:1px solid #FFE49C;
+}
+
+/* ======================================================
+FORM
+====================================================== */
+
+.input-group input{
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#f4f7fb;
+
+    font-size:12px;
+
+    outline:none;
+
+    font-family:'Poppins',sans-serif;
+}
+
+.btn{
+
+    border:none;
+
+    background:linear-gradient(
+        135deg,
+        #5EDFFF,
+        #7C9DFF
+    );
+
+    color:white;
+
+    padding:12px;
+
+    border-radius:14px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    font-family:'Poppins',sans-serif;
+}
+
+/* ======================================================
+TIME INPUT MODERN
+====================================================== */
+
+.input-time{
+
+    width:170px;
+
+    height:52px;
+
+    padding:0 16px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:linear-gradient(
+        135deg,
+        #F8FBFF,
+        #EEF7FF
+    );
+
+    font-size:17px;
+
+    font-weight:600;
+
+    font-family:'Poppins',sans-serif;
+
+    color:#163172;
+
+    outline:none;
+
+    border:2px solid transparent;
+
+    box-shadow:
+    0 4px 14px rgba(0,0,0,0.06);
+
+    transition:all 0.3s ease;
+
+    cursor:pointer;
+}
+
+.input-time:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 10px 20px rgba(0,0,0,0.10);
+}
+
+.input-time:focus{
+
+    background:white;
+
+    border:2px solid #5EDFFF;
+
+    box-shadow:
+    0 0 0 5px rgba(94,223,255,0.16);
+}
+
+.input-time::-webkit-calendar-picker-indicator{
+
+    transform:scale(1.15);
+
+    cursor:pointer;
+
+    opacity:0.75;
+
+    transition:0.3s;
+}
+
+.input-time::-webkit-calendar-picker-indicator:hover{
+
+    opacity:1;
+}
+
+/* ======================================================
+CARD STOK
+====================================================== */
+
+.stok-info-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    width:100%;
+}
+
+.stok-info-content{
+
+    flex:1;
+}
+
+.stok-info-content h3{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:#163172;
+
+    margin-bottom:6px;
+}
+
+.stok-info-content p{
+
+    font-size:16px;
+
+    color:#163172;
+}
+
+/* ======================================================
+BUTTON RESET STOK
+====================================================== */
+
+.reset-stok-btn{
+
+    margin-left:auto;
+
+    width:110px;
+
+    height:54px;
+
+    border:none;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+        135deg,
+        #67D1FF,
+        #7EA0FF
+    );
+
+    color:white !important;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    font-family:'Poppins',sans-serif;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+/* ======================================================
+OVERLAY
+====================================================== */
+
+.popup-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,0.35);
+
+    backdrop-filter:blur(4px);
+
+    z-index:9998;
+
+    display:none;
+}
+
+.popup-overlay.show{
+
+    display:block;
+}
+
+/* ======================================================
+POPUP
+====================================================== */
+
+.omedo-popup{
+
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    transform:
+    translate(-50%,-50%)
+    scale(0.8);
+
+    width:92%;
+    max-width:420px;
+
+    background:white;
+
+    border-radius:34px;
+
+    padding:
+    90px 28px 34px 28px;
+
+    text-align:center;
+
+    z-index:9999;
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,0.18);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:0.35s ease;
+}
+
+.omedo-popup.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:
+    translate(-50%,-50%)
+    scale(1);
+}
+
+/* ======================================================
+ICON POPUP
+====================================================== */
+
+.popup-icon{
+
+    position:absolute;
+
+    top:-50px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:100px;
+    height:100px;
+
+    background:white;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:52px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.12);
+}
+
+.omedo-popup h2{
+
+    font-size:32px;
+
+    margin-bottom:16px;
+
+    color:#333;
+}
+
+.omedo-popup p{
+
+    font-size:16px;
+
+    line-height:1.8;
+
+    color:#666;
+
+    margin-bottom:28px;
+}
+
+.popup-btn{
+
+    border:none;
+
+    background:linear-gradient(
+        135deg,
+        #5EDFFF,
+        #7C9DFF
+    );
+
+    color:white;
+
+    padding:14px 34px;
+
+    border-radius:999px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    font-family:'Poppins',sans-serif;
+}
+
+.popup-btn:hover{
+
+    transform:translateY(-2px);
+}
+
+/* ======================================================
+PAGE HIDDEN
+====================================================== */
+
+.page{ display:none; }
+.page.active{ display:block; }
+
+/* ======================================================
+LOADING SPINNER
+====================================================== */
+
+.loading{
+    text-align:center;
+    padding:20px;
+    color:#999;
+    font-size:13px;
+}
+
+/* ======================================================
+RESPONSIVE
+====================================================== */
+
+@media(max-width:1200px){
+
+    .quick-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .big-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    body{
+        flex-direction:column;
+    }
+
+    .sidebar{
+
+        position:relative;
+
+        width:100%;
+
+        height:auto;
+
+        left:0;
+        top:0;
+
+        border-radius:0;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .hero{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:18px;
+    }
+
+    .quick-grid{
+        grid-template-columns:1fr;
+    }
+
+    .chart-container{
+        max-width:180px;
+    }
+
+    .stok-info-card{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+    .reset-stok-btn{
+
+        width:100%;
+    }
+
+    .omedo-popup{
+
+        padding:
+        80px 22px 28px 22px;
+    }
+
+    .popup-icon{
+
+        width:84px;
+        height:84px;
+
+        font-size:42px;
+    }
+
+    .omedo-popup h2{
+
+        font-size:28px;
+    }
+
+    .omedo-popup p{
+
+        font-size:14px;
+    }
+
+    .popup-btn{
+
+        width:100%;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ======================================================
+SIDEBAR
+====================================================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            💊
+        </div>
+
+        OMEDO
+
+    </div>
+
+    <div class="menu">
+
+        <a onclick="navigateTo('dashboard')" id="menu-dashboard" class="active">
+            🏠 Dashboard
+        </a>
+
+        <a onclick="navigateTo('jadwal')" id="menu-jadwal">
+            ⏰ Atur Jadwal Obat
+        </a>
+
+        <a onclick="navigateTo('schedule')" id="menu-schedule">
+            📅 Jadwal Obat
+        </a>
+
+        <a onclick="navigateTo('history')" id="menu-history">
+            📜 Riwayat
+        </a>
+
+        <a onclick="navigateTo('prediksi')" id="menu-prediksi">
+            📊 Prediksi
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ======================================================
+MAIN
+====================================================== -->
+
+<div class="main">
+
+<!-- ======================================================
+DASHBOARD
+====================================================== -->
+
+<div class="page active" id="page-dashboard">
+
+<div class="hero">
+
+    <div>
+
+        <h1>
+            Halo Dinda 👋
+        </h1>
+
+        <p>
+
+            OMEDO membantu monitoring jadwal
+            minum obat pasien secara realtime,
+            meningkatkan kepatuhan terapi,
+            dan mengurangi risiko keterlambatan
+            konsumsi obat.
+
+        </p>
+
+        <a
+        onclick="navigateTo('jadwal')"
+        class="hero-btn"
+        >
+            Tambah Jadwal →
+        </a>
+
+    </div>
+
+    <div class="hero-anim">
+
+        <div class="hero-icon">👨‍⚕️</div>
+
+        <div class="hero-icon">💊</div>
+
+        <div class="hero-icon">⏰</div>
+
+    </div>
+
+</div>
+
+<!-- INFO JADWAL -->
+
+<div class="schedule-info">
+
+    <div class="schedule-info-icon">
+        ⏰
+    </div>
+
+    <div>
+
+        <h3>
+            Jadwal Minum Obat Berikutnya
+        </h3>
+
+        <p>
+
+            Total jadwal aktif hari ini:
+            <strong id="totalJadwal">-</strong>
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- CARD STOK OBAT -->
+
+<div class="schedule-info stok-info-card">
+
+    <div class="schedule-info-icon stok-info-icon">
+        💊
+    </div>
+
+    <div class="stok-info-content">
+
+        <h3>Informasi Stok Obat</h3>
+
+        <p>
+            Sisa stok obat saat ini:
+            <strong id="stokValue">7 Obat</strong>
+        </p>
+
+    </div>
+
+    <button
+    type="button"
+    class="reset-stok-btn"
+    onclick="resetStokObat()"
+    >
+        Reset
+    </button>
+
+</div>
+
+<!-- QUICK CARD -->
+
+<div class="quick-grid">
+
+    <div class="quick-link" onclick="navigateTo('jadwal')">
+        <div class="quick-card">
+            <div class="quick-icon">⏰</div>
+            <h3>Atur Jadwal Obat</h3>
+            <p>Atur jadwal minum obat pasien</p>
+        </div>
+    </div>
+
+    <div class="quick-link" onclick="navigateTo('schedule')">
+        <div class="quick-card">
+            <div class="quick-icon">📅</div>
+            <h3>Jadwal Obat</h3>
+            <p>Lihat jadwal obat aktif</p>
+        </div>
+    </div>
+
+    <div class="quick-link" onclick="navigateTo('history')">
+        <div class="quick-card">
+            <div class="quick-icon">📜</div>
+            <h3>Riwayat</h3>
+            <p>Riwayat pengambilan obat</p>
+        </div>
+    </div>
+
+    <div class="quick-link" onclick="navigateTo('prediksi')">
+        <div class="quick-card">
+            <div class="quick-icon">📊</div>
+            <h3>Prediksi</h3>
+            <p>Analisis kepatuhan pasien</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="big-grid">
+
+    <!-- PREDIKSI -->
+
+    <div class="card">
+
+        <div class="card-title">
+
+            Prediksi Kepatuhan
+
+        </div>
+
+        <div class="prediksi-box">
+
+            <div class="prediksi-value" id="dashPersentase">
+                0%
+            </div>
+
+            <div class="prediksi-status" id="dashStatus">
+                Memuat...
+            </div>
+
+            <div class="info">
+
+                Pasien berpotensi melewatkan
+                jadwal minum obat apabila
+                frekuensi keterlambatan dan
+                ketidakteraturan konsumsi obat
+                terus meningkat. Kepatuhan yang
+                rendah dapat menyebabkan terapi
+                menjadi kurang optimal dan
+                memperbesar risiko komplikasi
+                kesehatan.
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GRAFIK -->
+
+    <div class="card">
+
+        <div class="card-title">
+
+            Grafik Kepatuhan
+
+        </div>
+
+        <div class="chart-container">
+
+            <canvas id="chartKepatuhan"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- ======================================================
+ATUR JADWAL OBAT
+====================================================== -->
+
+<div class="page" id="page-jadwal">
+
+<div class="hero">
+
+    <div>
+
+        <h1>
+           Atur Jadwal Obat ⏰
+        </h1>
+
+        <p>
+
+            Pengaturan jadwal utama
+            pagi, siang, dan malam.
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <div class="card-title">
+
+        Atur Jadwal Obat
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Kategori</th>
+                    <th>Jadwal Obat</th>
+                    <th>Aksi</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tableJadwalAtur">
+                <tr><td colspan="3" class="loading">Memuat data...</td></tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- ======================================================
+SCHEDULE
+====================================================== -->
+
+<div class="page" id="page-schedule">
+
+<div class="hero">
+
+    <div>
+
+        <h1>
+            Jadwal Minum Obat ⏰
+        </h1>
+
+        <p>
+
+            Jadwal berikutnya membantu pasien
+            menjaga keteraturan konsumsi obat
+            agar terapi tetap optimal.
+
+        </p>
+
+    </div>
+
+    <div class="hero-anim">
+
+        <div class="hero-icon">💊</div>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <div class="card-title">
+
+        Data Jadwal Obat
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Kategori</th>
+                    <th>Jadwal Obat</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tableSchedule">
+                <tr><td colspan="4" class="loading">Memuat data...</td></tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- ======================================================
+RIWAYAT
+====================================================== -->
+
+<div class="page" id="page-history">
+
+<div class="hero">
+
+    <div>
+
+        <h1>
+            Riwayat Pengambilan 📜
+        </h1>
+
+        <p>
+
+            Riwayat pengambilan obat pasien
+            digunakan untuk memantau keteraturan
+            dan kepatuhan terapi pengobatan.
+
+        </p>
+
+    </div>
+
+    <div class="hero-anim">
+
+        <div class="hero-icon">🩺</div>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <div class="card-title">
+
+        Riwayat Pengambilan Obat
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Jadwal ID</th>
+                    <th>Jam Jadwal</th>
+                    <th>Waktu Diambil</th>
+                    <th>Selisih Menit</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tableHistory">
+                <tr><td colspan="6" class="loading">Memuat data...</td></tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- ======================================================
+PREDIKSI
+====================================================== -->
+
+<div class="page" id="page-prediksi">
+
+<div class="hero">
+
+    <div>
+
+        <h1>
+            Analisis Kepatuhan 📊
+        </h1>
+
+        <p>
+
+            Sistem melakukan analisis berdasarkan
+            histori pengambilan obat pasien
+            untuk memantau tingkat kepatuhan terapi.
+
+        </p>
+
+    </div>
+
+    <div class="hero-anim">
+
+        <div class="hero-icon">❤️</div>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <div class="card-title">
+
+        Prediksi Kepatuhan Pasien
+
+    </div>
+
+    <div class="prediksi-box">
+
+        <div class="prediksi-value" id="prediksiPersentase">
+            0%
+        </div>
+
+        <div class="prediksi-status" id="prediksiStatus">
+            Memuat...
+        </div>
+
+        <div class="info">
+
+            Ketidakpatuhan dalam konsumsi obat
+            dapat menyebabkan efektivitas terapi
+            menurun, memperlambat proses pemulihan,
+            meningkatkan risiko komplikasi penyakit,
+            serta menyebabkan kondisi kesehatan
+            pasien menjadi tidak stabil.
+
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <div class="chart-container">
+
+        <canvas id="chartKepatuhanPrediksi"></canvas>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ======================================================
+POPUP NOTIFIKASI
+====================================================== -->
+
+<div class="omedo-popup" id="popupObat">
+
+    <div class="popup-icon" id="popupIcon">
+        🔔
+    </div>
+
+    <h2 id="popupTitle">
+        Jadwal Minum Obat
+    </h2>
+
+    <p id="popupText">
+        Waktu minum obat telah tiba.
+    </p>
+
+    <button
+    class="popup-btn"
+    onclick="closePopup()"
+    >
+        Tutup
+    </button>
+
+</div>
+
+<!-- OVERLAY -->
+
+<div
+class="popup-overlay"
+id="popupOverlay"
+></div>
+
+<!-- ======================================================
+JAVASCRIPT
+====================================================== -->
+
+<script>
+
+// ======================================================
+// CONFIG SUPABASE
+// ======================================================
+
+const SUPABASE_URL = 'https://jtlpjbjvolflknhowcaf.supabase.co/rest/v1';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0bHBqYmp2b2xmbGtuaG93Y2FmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzMTMzMTcsImV4cCI6MjA5Mzg4OTMxN30.VXQBM9zuimC2T0C49GH8ErN2UcXnaz7QPjG1C_ypaKM';
+
+const SB_HEADERS = {
+    'apikey':        SUPABASE_KEY,
+    'Authorization': 'Bearer ' + SUPABASE_KEY,
+    'Content-Type':  'application/json',
+    'Prefer':        'return=representation',
+};
+
+// ======================================================
+// HELPER: REQUEST SUPABASE
+// ======================================================
+
+async function supabase(method, endpoint, data = null){
+
+    const opts = {
+        method,
+        headers: { ...SB_HEADERS },
+    };
+
+    if(data){
+        opts.body = JSON.stringify(data);
+    }
+
+    try{
+        const res = await fetch(SUPABASE_URL + endpoint, opts);
+        return await res.json();
+    }catch(e){
+        console.error('Supabase error:', e);
+        return null;
+    }
+}
+
+// ======================================================
+// STATE
+// ======================================================
+
+let jadwalData  = [];
+let historyData = [];
+let chartKepatuhan      = null;
+let chartKepatuhanPred  = null;
+let currentPage = 'dashboard';
+
+// ======================================================
+// NAVIGASI
+// ======================================================
+
+function navigateTo(page){
+
+    // Sembunyikan semua page
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    // Nonaktifkan semua menu
+    document.querySelectorAll('.menu a').forEach(a => {
+        a.classList.remove('active');
+    });
+
+    // Tampilkan page yang dipilih
+    const pageEl = document.getElementById('page-' + page);
+    if(pageEl) pageEl.classList.add('active');
+
+    // Aktifkan menu
+    const menuEl = document.getElementById('menu-' + page);
+    if(menuEl) menuEl.classList.add('active');
+
+    currentPage = page;
+
+    // Load data sesuai page
+    if(page === 'schedule'){
+        renderTableSchedule();
+    }
+
+    if(page === 'history'){
+        renderTableHistory();
+    }
+
+    if(page === 'prediksi'){
+        renderPrediksi();
+    }
+
+    if(page === 'jadwal'){
+        renderTableJadwalAtur();
+    }
+}
+
+// ======================================================
+// LOAD DATA JADWAL
+// ======================================================
+
+async function loadJadwal(){
+
+    const data = await supabase('GET', '/jadwal_obat?select=*&order=id.asc');
+
+    jadwalData = Array.isArray(data) ? data : [];
+
+    const el = document.getElementById('totalJadwal');
+    if(el) el.textContent = jadwalData.length;
+}
+
+// ======================================================
+// LOAD DATA HISTORY
+// ======================================================
+
+async function loadHistory(){
+
+    const data = await supabase('GET', '/history_pengambilan?select=*&order=id.desc');
+
+    historyData = Array.isArray(data) ? data : [];
+}
+
+// ======================================================
+// HITUNG PREDIKSI KEPATUHAN
+// ======================================================
+
+function hitungKepatuhan(){
+
+    const total = historyData.length;
+
+    let patuh = 0;
+
+    historyData.forEach(h => {
+
+        const s = (h.status || '').toLowerCase();
+
+        if(s === 'patuh' || s === 'taken'){
+            patuh++;
+        }
+    });
+
+    const persentase = total > 0
+        ? Math.round((patuh / total) * 100)
+        : 0;
+
+    let statusKepatuhan = '';
+
+    if(persentase >= 85){
+        statusKepatuhan = 'Patuh';
+    }else if(persentase >= 60){
+        statusKepatuhan = 'Berpotensi Tidak Patuh';
+    }else{
+        statusKepatuhan = 'Tidak Patuh';
+    }
+
+    return { persentase, statusKepatuhan };
+}
+
+// ======================================================
+// RENDER TABLE SCHEDULE
+// ======================================================
+
+function renderTableSchedule(){
+
+    const tbody = document.getElementById('tableSchedule');
+    if(!tbody) return;
+
+    if(jadwalData.length === 0){
+
+        tbody.innerHTML = `
+        <tr>
+        <td colspan="4">Belum ada jadwal obat</td>
+        </tr>
+        `;
+        return;
+    }
+
+    let html = '';
+
+    jadwalData.forEach(row => {
+
+        const statusBadge =
+        (row.status || '').toLowerCase() === 'aktif'
+        ? `<span class="badge success">Aktif</span>`
+        : `<span class="badge danger">Nonaktif</span>`;
+
+        html += `
+        <tr>
+        <td>${row.id}</td>
+        <td>${row.kategori}</td>
+        <td>${row.jam}</td>
+        <td>${statusBadge}</td>
+        </tr>
+        `;
+    });
+
+    tbody.innerHTML = html;
+}
+
+// ======================================================
+// RENDER TABLE HISTORY
+// ======================================================
+
+function renderTableHistory(){
+
+    const tbody = document.getElementById('tableHistory');
+    if(!tbody) return;
+
+    if(historyData.length === 0){
+
+        tbody.innerHTML = `
+        <tr>
+        <td colspan="6">Belum ada riwayat pengambilan</td>
+        </tr>
+        `;
+        return;
+    }
+
+    let html = '';
+
+    historyData.forEach(row => {
+
+        const s = (row.status || '').toLowerCase();
+
+        let badge = '';
+
+        if(s === 'patuh'){
+            badge = `<span class="badge success">${row.status}</span>`;
+        }else if(s === 'berpotensi tidak patuh'){
+            badge = `<span class="badge warning">${row.status}</span>`;
+        }else{
+            badge = `<span class="badge danger">${row.status}</span>`;
+        }
+
+        html += `
+        <tr>
+        <td>${row.id}</td>
+        <td>${row.jadwal_id || '-'}</td>
+        <td>${row.jadwal_jam || '-'}</td>
+        <td>${row.waktu_diambil || '-'}</td>
+        <td>${row.selisih_menit !== undefined ? row.selisih_menit + ' Menit' : '-'}</td>
+        <td>${badge}</td>
+        </tr>
+        `;
+    });
+
+    tbody.innerHTML = html;
+}
+
+// ======================================================
+// RENDER TABLE JADWAL ATUR
+// ======================================================
+
+function renderTableJadwalAtur(){
+
+    const tbody = document.getElementById('tableJadwalAtur');
+    if(!tbody) return;
+
+    const kategoriTetap = ['Pagi', 'Siang', 'Malam'];
+
+    let html = '';
+
+    kategoriTetap.forEach(kategori => {
+
+        let jam = '';
+
+        jadwalData.forEach(j => {
+
+            if(j.kategori.toLowerCase() === kategori.toLowerCase()){
+                jam = j.jam.substring(0, 5);
+            }
+        });
+
+        html += `
+        <tr>
+        <td>${kategori}</td>
+        <td>
+            <input
+            type="time"
+            class="input-time"
+            id="jam-${kategori}"
+            value="${jam}"
+            >
+        </td>
+        <td>
+            <button
+            class="btn"
+            onclick="simpanJadwal('${kategori}')"
+            >
+                Simpan
+            </button>
+        </td>
+        </tr>
+        `;
+    });
+
+    tbody.innerHTML = html;
+}
+
+// ======================================================
+// SIMPAN JADWAL
+// ======================================================
+
+async function simpanJadwal(kategori){
+
+    const jamInput = document.getElementById('jam-' + kategori);
+
+    if(!jamInput || jamInput.value === ''){
+        alert('Jam tidak boleh kosong');
+        return;
+    }
+
+    // CEK apakah kategori sudah ada
+    const cek = await supabase('GET', '/jadwal_obat?kategori=eq.' + encodeURIComponent(kategori));
+
+    let res;
+
+    if(Array.isArray(cek) && cek.length > 0){
+        // UPDATE
+        res = await supabase('PATCH', '/jadwal_obat?kategori=eq.' + encodeURIComponent(kategori), {
+            jam: jamInput.value,
+            status: 'aktif'
+        });
+    }else{
+        // INSERT
+        res = await supabase('POST', '/jadwal_obat', {
+            kategori: kategori,
+            jam: jamInput.value,
+            status: 'aktif'
+        });
+    }
+
+    // Reload data
+    await loadJadwal();
+
+    renderTableJadwalAtur();
+
+    showPopup(
+        'Jadwal Disimpan',
+        `Jadwal ${kategori} berhasil disimpan.`,
+        '✅'
+    );
+}
+
+// ======================================================
+// RENDER PREDIKSI
+// ======================================================
+
+function renderPrediksi(){
+
+    const { persentase, statusKepatuhan } = hitungKepatuhan();
+
+    // Update dashboard
+    const dashP = document.getElementById('dashPersentase');
+    const dashS = document.getElementById('dashStatus');
+
+    if(dashP) dashP.textContent = persentase + '%';
+    if(dashS) dashS.textContent = statusKepatuhan;
+
+    // Update prediksi page
+    const predP = document.getElementById('prediksiPersentase');
+    const predS = document.getElementById('prediksiStatus');
+
+    if(predP) predP.textContent = persentase + '%';
+    if(predS) predS.textContent = statusKepatuhan;
+
+    // Chart dashboard
+    const canvas1 = document.getElementById('chartKepatuhan');
+
+    if(canvas1){
+
+        if(chartKepatuhan){
+            chartKepatuhan.destroy();
+        }
+
+        chartKepatuhan = new Chart(canvas1, {
+
+            type: 'doughnut',
+
+            data: {
+                labels: ['Patuh', 'Tidak Patuh'],
+                datasets: [{
+                    data: [persentase, 100 - persentase],
+                    backgroundColor: ['#5EDFFF', '#FF8A8A'],
+                    borderWidth: 0
+                }]
+            },
+
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+
+    // Chart prediksi page
+    const canvas2 = document.getElementById('chartKepatuhanPrediksi');
+
+    if(canvas2){
+
+        if(chartKepatuhanPred){
+            chartKepatuhanPred.destroy();
+        }
+
+        chartKepatuhanPred = new Chart(canvas2, {
+
+            type: 'doughnut',
+
+            data: {
+                labels: ['Patuh', 'Tidak Patuh'],
+                datasets: [{
+                    data: [persentase, 100 - persentase],
+                    backgroundColor: ['#5EDFFF', '#FF8A8A'],
+                    borderWidth: 0
+                }]
+            },
+
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+}
+
+// ======================================================
+// STOK OBAT
+// ======================================================
+
+let stokObat = localStorage.getItem('stokObat');
+
+if(stokObat === null){
+    stokObat = 7;
+    localStorage.setItem('stokObat', 7);
+}else{
+    stokObat = parseInt(stokObat);
+}
+
+function updateStokUI(){
+
+    const stokText = document.getElementById('stokValue');
+
+    if(stokText){
+        stokText.innerHTML = stokObat + ' Obat';
+    }
+}
+
+function kurangiStokObat(){
+
+    if(stokObat <= 0){
+
+        showPopup(
+            'Obat Habis',
+            'Stok obat pada dispenser telah habis.',
+            '❌'
+        );
+
+        return;
+    }
+
+    stokObat--;
+
+    localStorage.setItem('stokObat', stokObat);
+
+    updateStokUI();
+
+    if(stokObat == 2){
+
+        showPopup(
+            'Stok Obat Hampir Habis',
+            'Sisa obat tinggal 2. Segera isi ulang dispenser.',
+            '⚠️'
+        );
+    }
+
+    if(stokObat == 0){
+
+        showPopup(
+            'Obat Habis',
+            'Stok obat pada dispenser telah habis.',
+            '❌'
+        );
+    }
+}
+
+function resetStokObat(){
+
+    const yakin = confirm('Isi ulang stok menjadi 7 obat?');
+
+    if(!yakin) return;
+
+    stokObat = 7;
+
+    localStorage.setItem('stokObat', 7);
+
+    updateStokUI();
+
+    showPopup(
+        'Stok Diisi Ulang',
+        'Stok obat berhasil direset menjadi 7 obat.',
+        '💊'
+    );
+}
+
+// ======================================================
+// SHOW POPUP
+// ======================================================
+
+function showPopup(title, text, icon){
+
+    document.getElementById('popupTitle').innerText = title;
+    document.getElementById('popupText').innerText  = text;
+    document.getElementById('popupIcon').innerHTML  = icon;
+
+    document.getElementById('popupObat').classList.add('show');
+    document.getElementById('popupOverlay').classList.add('show');
+}
+
+function closePopup(){
+
+    document.getElementById('popupObat').classList.remove('show');
+    document.getElementById('popupOverlay').classList.remove('show');
+}
+
+// ======================================================
+// CEK JADWAL OBAT (setiap 1 detik)
+// ======================================================
+
+let jadwalSudahMuncul =
+localStorage.getItem('jadwalSudahMuncul') || '';
+
+setInterval(async() => {
+
+    try{
+
+        const data = await supabase('GET', '/jadwal_obat?select=*&order=id.asc');
+
+        if(!Array.isArray(data)) return;
+
+        const now    = new Date();
+        const jam    = String(now.getHours()).padStart(2, '0');
+        const menit  = String(now.getMinutes()).padStart(2, '0');
+        const waktuNow = jam + ':' + menit;
+        const today  = now.toISOString().split('T')[0];
+        const keyJadwal = today + '_' + waktuNow;
+
+        data.forEach(item => {
+
+            const jamDb = item.jam.substring(0, 5);
+
+            if(
+                jamDb == waktuNow &&
+                jadwalSudahMuncul != keyJadwal
+            ){
+
+                jadwalSudahMuncul = keyJadwal;
+
+                localStorage.setItem(
+                    'jadwalSudahMuncul',
+                    keyJadwal
+                );
+
+                kurangiStokObat();
+
+                showPopup(
+                    'Jadwal Minum Obat',
+                    'Waktu minum obat telah tiba. Silakan ambil obat Anda.',
+                    '🔔'
+                );
+            }
+        });
+
+    }catch(e){
+        console.log(e);
+    }
+
+}, 1000);
+
+// ======================================================
+// CEK HISTORY BARU (setiap 3 detik)
+// ======================================================
+
+let lastHistoryId =
+localStorage.getItem('lastHistoryId') || 0;
+
+setInterval(async() => {
+
+    try{
+
+        const history = await supabase('GET', '/history_pengambilan?select=*&order=id.desc');
+
+        if(
+            Array.isArray(history) &&
+            history.length > 0
+        ){
+
+            const dataTerbaru = history[0];
+
+            if(lastHistoryId == 0){
+
+                lastHistoryId = dataTerbaru.id;
+
+                localStorage.setItem(
+                    'lastHistoryId',
+                    dataTerbaru.id
+                );
+
+            }else if(dataTerbaru.id != lastHistoryId){
+
+                lastHistoryId = dataTerbaru.id;
+
+                localStorage.setItem(
+                    'lastHistoryId',
+                    dataTerbaru.id
+                );
+
+                showPopup(
+                    'Obat Berhasil Diambil',
+                    'Sensor mendeteksi obat telah diambil oleh pasien.',
+                    '✅'
+                );
+
+                // Reload history jika sedang di halaman history
+                await loadHistory();
+
+                if(currentPage === 'history'){
+                    renderTableHistory();
+                }
+
+                if(currentPage === 'dashboard' || currentPage === 'prediksi'){
+                    renderPrediksi();
+                }
+            }
+        }
+
+    }catch(error){
+        console.log('History Error:', error);
+    }
+
+}, 3000);
+
+// ======================================================
+// INIT
+// ======================================================
+
+async function init(){
+
+    updateStokUI();
+
+    // Cek stok saat load
+    if(stokObat == 2){
+        setTimeout(() => {
+            showPopup(
+                'Stok Obat Hampir Habis',
+                'Sisa obat tinggal 2. Segera isi ulang dispenser.',
+                '⚠️'
+            );
+        }, 1500);
+    }
+
+    if(stokObat <= 0){
+        setTimeout(() => {
+            showPopup(
+                'Obat Habis',
+                'Stok obat pada dispenser telah habis.',
+                '❌'
+            );
+        }, 1500);
+    }
+
+    // Load data awal
+    await loadJadwal();
+    await loadHistory();
+
+    // Update total jadwal
+    const el = document.getElementById('totalJadwal');
+    if(el) el.textContent = jadwalData.length;
+
+    // Render chart dashboard
+    renderPrediksi();
+}
+
+init();
+
+</script>
+
+</body>
+</html>
